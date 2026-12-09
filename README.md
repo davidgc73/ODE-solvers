@@ -1,9 +1,9 @@
-# Numerical stability of ODE solvers on stiff problems (MATLAB)
+# Convergence Order and Numerical stability of ODE solvers (MATLAB)
 
-MATLAB implementation and comparison of six numerical methods for initial value problems, with two experiments:
+MATLAB implementation and comparison of six numerical methods for IVP's, with two experiments:
 
 1. **Convergence order** of every method on a standard IVP.
-2. **Absolute stability** on the Dahlquist test equation `y' = λy` with `Re(λ) << 0`, showing why explicit methods fail on stiff problems and implicit A-stable methods do not.
+2. **Absolute stability** on the Dahlquist test equation `y' = λy` with `Re(λ) << 0`, showing that explicit methods fail on stiff problems and implicit A-stable methods do not.
 
 No toolboxes are required and no built-in ODE solver is used.
 
@@ -18,7 +18,7 @@ No toolboxes are required and no built-in ODE solver is used.
 | `bdf2_new.m` | BDF2 | multistep, implicit | 2 |
 | `rk4.m` | Classical Runge-Kutta | one-step, explicit | 4 |
 
-Implicit methods solve their nonlinear equation at each step with Newton's method, using the Jacobian provided by the user (`jac`). All methods return `[y, evalfun]`, where `evalfun` counts the evaluations of `fun`.
+Implicit methods solve their nonlinear equation at each step with Newton's method, using the Jacobian provided by the user (`jac`). We also have implemented a fixed point iteration for solving such equation in the trapezoidal rule. However, we do not use it for the experimental purposes, due to its limitations to the step size (in order for the iteration to converge). All methods return `[y, evalfun]`, where `evalfun` counts the evaluations of `fun`.
 
 Notes:
 - `ab2_new` and `bdf2_new` assume a **uniform grid**.
@@ -87,7 +87,7 @@ Problem: `y' = λy`, `y(0) = 1`, `λ = -1000`, `x ∈ [0, 0.1]`, exact solution 
 
 ### Absolute stability regions
 
-The stable region (blue) is `|R(z)| < 1` for one-step methods and the set where all roots of the characteristic polynomial lie inside the unit disc for AB2 and BDF2.
+The stable region (blue) is `|Re(z)| < 1` for one-step methods and the set where all roots of the characteristic polynomial lie inside the unit disc for AB2 and BDF2.
 
 ![Stability regions](figures/stability_regions.png)
 
